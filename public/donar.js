@@ -1,5 +1,5 @@
 // Escribe tu número de Yappy entre las comillas. Si queda vacío, el anuncio no aparece.
-const YAPPY = '';
+const YAPPY = '6525-1037';
 
 function donar() {
   if (!YAPPY) return;
