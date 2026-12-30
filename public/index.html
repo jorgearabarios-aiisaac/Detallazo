@@ -277,7 +277,7 @@ $('cta').onclick=()=>$('go').onclick();$('home').onclick=()=>{$('back').onclick(
 $('rnd').onclick=()=>{$('back').onclick();const i=az(P.length)|0,c=$('cat').children[i];c.scrollIntoView({behavior:'smooth',block:'center'});c.animate({rotate:['0deg','360deg'],scale:[1,1.1,1]},1100).onfinish=()=>abrir(P[i])};
 $('get').onclick=async e=>{const m=t=>{$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',3500)},html=extras(cur.h(data),data),{clientX:x,clientY:y}=e;
 try{if(window.claude){const d=await claude.use('downloads');if(!d)return m('Desde este enlace no se puede descargar.');await d.save({filename:'index.html',data:html})}
-else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click()}m('¡Regalo descargado! 🎉');fiesta(x,y,24);$('guia').showModal()}catch(err){m('No se descargó. Inténtalo otra vez.')}};
+else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click()}m('¡Regalo descargado! 🎉');fiesta(x,y,24);$('guia').showModal();window.donar&&donar()}catch(err){m('No se descargó. Inténtalo otra vez.')}};
 const alFinal=(h,c)=>R(h,'</body>','<script>'+c+'<\/script></body>');
 const foto=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const z=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*z;c.height=i.height*z;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=()=>no(Error('Esa foto no se puede abrir. Prueba con JPG o PNG.'));i.src=u});
 const video=f=>new Promise((ok,no)=>{if(f.size>12e6)return no(Error('El video pesa más de 12 MB. Recórtalo o baja su calidad.'));const r=new FileReader();r.onload=()=>ok(r.result.replace('video/quicktime','video/mp4'));r.onerror=no;r.readAsDataURL(f)});
@@ -289,7 +289,7 @@ try{const post=async(q,body)=>{const r=await fetch('/api/regalo?id='+id+q,{metho
 for(let i=0;i<total;i++)await post('&n='+i,b.slice(i*T,(i+1)*T));
 const j=await(await post('&total='+total)).json(),url=location.origin+'/'+($('nm').textContent.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'regalo')+'?r='+j.r;
 $('sal').innerHTML=`<label>Tu enlace<input readonly value="${url}"></label><button class="btn" id="sh">Enviar enlace</button>`;
-$('sh').onclick=()=>navigator.share?navigator.share({url}).catch(()=>{}):navigator.clipboard.writeText(url).then(()=>$('sh').textContent='Enlace copiado')}
+window.donar&&donar();$('sh').onclick=()=>navigator.share?navigator.share({url}).catch(()=>{}):navigator.clipboard.writeText(url).then(()=>$('sh').textContent='Enlace copiado')}
 catch(e){m('No se pudo crear el enlace. Solo funciona con la página publicada en Cloudflare. Mientras tanto, usa «Descargar mi regalo».')}
 $('lk').disabled=false};
 const rid=new URLSearchParams(location.search).get('r');
@@ -453,4 +453,4 @@ new MutationObserver(mira).observe(document.body,{attributeFilter:['data-v']});m
 </dialog>
 <style>#guia{box-sizing:border-box;width:min(540px,92vw);max-height:85vh;overflow:auto;border:0;border-radius:24px;padding:24px;background:#fff;color:#1c1c1e;line-height:1.5;text-align:left;overflow-wrap:anywhere}#guia::backdrop{background:#0008}#guia li{margin:10px 0}#guia a{color:#0066cc}#guia button{width:100%;border:0;border-radius:14px;padding:14px;background:#0066cc;color:#fff;font:inherit;cursor:pointer}</style>
 <script>document.getElementById('gh').onclick=()=>document.getElementById('guia').showModal()</script>
-</body></html>
+<script src="/donar.js"></script></body></html>
