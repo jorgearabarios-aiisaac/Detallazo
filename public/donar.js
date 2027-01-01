@@ -16,4 +16,5 @@ function donar() {
   c.hidden = false;
 }
 // Al abrir el sitio, pero nunca encima de un regalo que alguien está recibiendo
-if (!new URLSearchParams(location.search).get('r') && !location.hash.startsWith('#carta=')) donar();
+const params = new URLSearchParams(location.search);
+if (!params.has('r') && !params.has('id') && !location.hash.startsWith('#carta=')) donar();
